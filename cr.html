@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>QR Generator</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 50px;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #22c55e;
+  cursor: pointer;
+}
+
+#qr {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔳 QR Code Generator</h1>
+
+<input id="text" placeholder="Link yoki text yozing...">
+<br>
+<button onclick="generate()">Generate</button>
+
+<div id="qr"></div>
+
+<script>
+function generate() {
+  const text = document.getElementById("text").value;
+
+  if (!text) return;
+
+  const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(text);
+
+  document.getElementById("qr").innerHTML =
+    `<img src="${qrUrl}" />`;
+}
+</script>
+
+</body>
+</html>
